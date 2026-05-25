@@ -1,0 +1,12 @@
+{
+  "name": "card-game-server",
+  "version": "1.0.0",
+  "description": "局域网桌游发牌辅助系统 - 后端",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

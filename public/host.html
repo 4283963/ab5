@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>桌游发牌 - 房主</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>🎮 桌游发牌系统 - 房主</h1>
+    <div class="status">
+      <span id="statusDot" class="dot dot-disconnected"></span>
+      <span id="statusText">未连接</span>
+    </div>
+  </div>
+
+  <div class="main-content">
+    <div id="rushOverlay" class="rush-overlay hidden">
+      <div class="rush-modal">
+        <div class="rush-title">⏰ 抢牌阶段</div>
+        <div class="rush-timer" id="rushTimer">15</div>
+        <div class="rush-tip">请尽快出牌！时间到将自动随机出牌</div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>游戏控制</h2>
+      <div class="form-row">
+        <label>玩家人数:</label>
+        <input type="number" id="playerCount" value="4" min="1" max="10">
+      </div>
+      <div class="form-row">
+        <label>每人发牌:</label>
+        <input type="number" id="cardsPerPlayer" value="5" min="1" max="13">
+      </div>
+      <button id="dealBtn" class="btn btn-primary btn-lg">🎲 洗牌并发牌</button>
+      <button id="clearBtn" class="btn btn-secondary">清空出牌区</button>
+      <button id="newGameBtn" class="btn btn-danger">新游戏</button>
+    </div>
+
+    <div class="panel">
+      <h2>玩家列表</h2>
+      <div id="playerList" class="player-list">
+        <p class="empty-tip">等待玩家加入...</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>出牌区</h2>
+      <div id="playedCards" class="played-cards">
+        <p class="empty-tip">暂无出牌</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>聊天</h2>
+      <div id="chatMessages" class="chat-messages"></div>
+      <div class="chat-input">
+        <input type="text" id="chatInput" placeholder="作为房主发言..." maxlength="50">
+        <button id="chatSendBtn" class="btn btn-sm">发送</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/host.js"></script>
+</body>
+</html>
